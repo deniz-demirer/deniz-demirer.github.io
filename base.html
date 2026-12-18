@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Le site du club de mathématiques d'Orsay" />
+    <link rel="stylesheet" href="{{ get_url(path="/styles.css") }}" />
+    <title>Le Mag des Mages</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="navitem" href="{{ get_url(path="@/_index.md") }}">Accueil</a>
+      <a class="navitem" href="{{ get_url(path="@/calendrier.md") }}">Calendrier</a>
+      <a class="navitem" href="{{ get_url(path="@/about.md") }}">Qui sommes nous ?</a>
+      <a class="navitem" href="{{ get_url(path="@/archives.md") }}">Archives du Mag' des Mages</a>
+      <a class="navitem" href="{{ get_url(path="@/contact.md") }}">Nous contacter</a>
+    </nav>
+
+    {% block content %} {% endblock content %}
+  </body>
+</html>
