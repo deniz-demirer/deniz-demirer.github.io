@@ -8,14 +8,14 @@
         <li class="item">
 
           <div class="img">
-            <a href="{{ actu.permalink }}"><img class="img-src" src="{{ get_url(path='icon-actus/' ~ actu.extra.img_src) }}" alt="{{ actu.extra.img_alt }}"></a>
+            <a href="%{{ actu.permalink }}%"><img class="img-src" src="{{ get_url(path='icon-actus/' ~ actu.extra.img_src) }}" alt="{{ actu.extra.img_alt }}"></a>
           </div>
 
           <div class="contenu">
             <h4 class="titre"><a href="{{ actu.permalink }}">{{ actu.title }}</a></h4>
-            <i class="date">{{ actu.date }}</i>
+            <i class="date">%{{ actu.date }}%</i>
             <p class="description">
-              {{ actu.description }}
+              %{{ actu.description }}%
             </p>
           </div>
         </li>
