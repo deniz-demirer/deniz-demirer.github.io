@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+}
+
+h1,p,li,h2,a,ul{
+  font-family: "Times-New-Roman";
+}
+
+body {
+  padding: 0;
+  margin: 0;
+}
+
+nav.navbar {
+  display: grid;
+  padding: 10px;
+  border-bottom: solid 2px gray;
+  row-gap: 0.2rem;
+
+  @media (max-width: 1000px) {
+    justify-content: center;
+  }
+
+  @media (min-width: 800px) {
+    grid-template-columns: repeat(auto-fit, 10rem);
+    column-gap: 2rem;
+  }
+
+  a.navitem {
+    width: 100%;
+    padding: 3px;
+    border: solid 1px gray;
+
+    text-align: center;
+    font-weight: bold;
+    color: blue;
+  }
+}
+
+div.index {
+  h1.titre {
+    font-size: 2.5em;
+    text-align: center;
+  }
+
+  ul.liste-actus {
+    display: grid;
+    padding: 0;
+    column-gap: 0.7em;
+    row-gap: 0.5em;
+    grid-template-columns: repeat(auto-fit, 25rem);
+
+    @media (max-width: 50rem) {
+      grid-template-columns: 70vw;
+      justify-content: center;
+    }
+
+    li.item {
+      display: block;
+      padding: 10px;
+      border: solid gray 2px;
+      box-shadow: 4px 4px gray;
+
+      div.img {
+        text-align: center;
+        border-bottom: solid 2px gray;
+
+        img {
+          max-width: 100%;
+          max-height: 100%;
+        }
+      }
+
+      h4.titre {
+        font-size: 1.2em;
+        margin-bottom: 0.2em;
+      }
+    }
+  }
+}
+
+div.about, div.page-actu, div.page-mois, div.calendrier, div.index {
+  padding: 10px;
+}
+
+div.calendrier {
+  h1 {
+    font-size: 2em;
+    text-align: center;
+  }
+  p,ul{
+    text-align: center;
+  }
+}
+
+figure div.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, min(500px, 100%));
+  row-gap: 1rem;
+  align-items: center;
+}
+
+
+div.viewer-photo {
+  &.petite-photo-paysage {
+    max-width: min(500px, 100%);
+    padding: 0 7px;
+  }
+
+  div.frame div.image {
+    display: flex;
+
+    img {
+      max-width: 100%;
+    }
+  }
+
+  &.expand {
+    position: absolute;
+    min-width: 100%;
+    min-height: 100%;
+    top: 0;
+    left: 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    div.frame {
+      display: flex;
+      flex-direction: column;
+
+      width: 85vw;
+      margin: 10vh 0;
+
+      background-color: white;
+      border: solid gray 2px;
+      box-shadow: 4px 4px gray;
+
+      div.close-bar {
+        display: flex;
+        justify-content: end;
+        width: 100%;
+
+        border-bottom: solid gray 1px;
+
+        button.close-button {
+          border: none;
+          border-left: solid gray 1px;
+          box-shadow: none;
+          background-color: lightgray;
+          padding: 4px;
+        }
+      }
+
+      div.image {
+        padding: 4px;
+      }
+    }
+  }
+
+  &.inline div.frame {
+    div.close-bar {
+      display: none;
+    }
+    div.image img:hover {
+      cursor: zoom-in;
+    }
+  }
+} 
