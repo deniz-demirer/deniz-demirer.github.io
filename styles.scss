@@ -79,33 +79,14 @@ div.index {
   }
 }
 
-div.about, div.page-actu, div.page-mois, div.calendrier, div.index {
+div.about, div.index {
   padding: 10px;
 }
 
 div.calendrier {
-  h1 {
-    font-size: 2em;
-    text-align: center;
-  }
-  p,ul{
-    text-align: center;
-  }
-}
-
-figure div.photos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, min(500px, 100%));
-  row-gap: 1rem;
-  align-items: center;
-}
 
 
-div.viewer-photo {
-  &.petite-photo-paysage {
-    max-width: min(500px, 100%);
-    padding: 0 7px;
-  }
+
 
   div.frame div.image {
     display: flex;
