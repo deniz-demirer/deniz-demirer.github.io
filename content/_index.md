@@ -1,4 +1,4 @@
 +++
-title = "Accueil"
+title = "accueil"
 sort_by = "date"
 +++
