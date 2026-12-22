@@ -1,6 +1,6 @@
 +++
 title = "me contacter"
-template = "actu.html"
+template = "contact.html"
 +++
 
 vous pouvez me contacter par mail à : **deniz.demirer@universite-paris-saclay.fr**
