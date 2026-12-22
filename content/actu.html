@@ -1,8 +1,14 @@
-<div class="page-actu">
-  <h1 class="titre">{{ page.title }}</h1>
-  <i class="date">{{ page.date }}</i>
+{% extends "base.html" %}
 
-  <p class="contenu"> 
+{% block title %}{{ page.title }} — {{ config.title | default(value="mon site") }}{% endblock %}
+
+{% block content %}
+<article class="page-actu">
+  <h1 class="titre">{{ page.title }}</h1>
+  {% if page.date %}<i class="date">{{ page.date }}</i>{% endif %}
+
+  <div class="contenu">
     {{ page.content | safe }}
-  </p> 
-</div>
+  </div>
+</article>
+{% endblock %}
