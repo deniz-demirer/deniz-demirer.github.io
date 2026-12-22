@@ -1,4 +1,4 @@
-name: deploy Zola to GitHub Pages
+name: Deploy Zola to GitHub Pages
 
 on:
   push:
@@ -15,15 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          submodules: true
+        uses: actions/checkout@v5
       - name: Install Zola
         uses: taiki-e/install-action@zola
       - name: Build
         run: zola build --base-url https://deniz-demirer.github.io
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./public
 
