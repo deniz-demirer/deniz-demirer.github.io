@@ -8,7 +8,7 @@
   <div>
     <h2>ce que j'aime bien en ce moment :</h2>
     <ul class="liste-actus">
-      {% set section_actus = get_section(path="actus/_index.md") %}
+      {% set section_actus = get_section(path="templates/actus/_index.md") %}
       {% for actu in section_actus.pages | sort(attribute="date") | reverse %}
         <li class="item">
           {% if actu.extra.img_src %}
