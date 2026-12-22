@@ -1,24 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
 <div class="index">
   <h1 class="titre">ce que j'aime bien</h1>
 
   <div>
     <h2>en ce moment :</h2>
     <ul class="liste-actus">
-
+      {% for actu in section.pages %}
         <li class="item">
-
+          {% if actu.extra.img_src %}
           <div class="img">
-            <a href="%{{ actu.permalink }}%"><img class="img-src" src="{{ get_url(path='icon-actus/' ~ actu.extra.img_src) }}" alt="{{ actu.extra.img_alt }}"></a>
+            <a href="{{ actu.permalink }}">
+              <img class="img-src" src="{{ get_url(path='icon-actus/' ~ actu.extra.img_src) }}" alt="{{ actu.extra.img_alt | default(value='') }}">
+            </a>
           </div>
+          {% endif %}
 
           <div class="contenu">
             <h4 class="titre"><a href="{{ actu.permalink }}">{{ actu.title }}</a></h4>
-            <i class="date">%{{ actu.date }}%</i>
+            {% if actu.date %}<i class="date">{{ actu.date }}</i>{% endif %}
+            {% if actu.description %}
             <p class="description">
-              %{{ actu.description }}%
+              {{ actu.description }}
             </p>
+            {% endif %}
           </div>
         </li>
+      {% endfor %}
     </ul>
   </div>
 </div>
+{% endblock %}
