@@ -1,6 +1,0 @@
-base_url = "https://github.io"
-title = "ce que j'aime bien"
-default_language = "fr"
-compile_sass = true
-build_search_index = false
-highlight_code = false
