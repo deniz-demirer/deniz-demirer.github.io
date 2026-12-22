@@ -6,4 +6,4 @@ sort_by = "date"
 
 # deniz demirer
 
-  - [topo alg](@/topoalg.md)
+  - [topo alg](topoalg.md)
