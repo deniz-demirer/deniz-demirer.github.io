@@ -1,7 +1,7 @@
 +++
-topo alg
-template = "actu.html"
-title = "ok"
-description = "oui"
-date = 2026-12-03
+title = "une introduction à la topologie algébrique"
+date = 2026-12-22
+description = "ce que j'ai appris lors de mes lectures"
+<!--img_src = "topoalg.png"-->
+<!--img_alt = ""-->
 +++
