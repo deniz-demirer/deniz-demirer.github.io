@@ -1,5 +1,4 @@
 +++
-template = "index.html"
+title = "Accueil"
+sort_by = "date"
 +++
-
-# ce que j'aime bien oui
