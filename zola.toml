@@ -1,5 +1,5 @@
 # The URL the site will be built for
-base_url = "https://example.com"
+base_url = "[https://deniz-demirer.github.io](https://deniz-demirer.github.io)"
 title = "mon site"
 description = "ce que j'aime bien en ce moment"
 default_language = "fr"
