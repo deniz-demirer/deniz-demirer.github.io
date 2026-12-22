@@ -1,1 +1,37 @@
+name: deploy Zola
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: install and build Zola
+        uses: shalzz/zola-deploy-action@v0.21.0
+        with:
+          pages_branch: false
+          build_only: true
+
+      - name: upload 
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
 
