@@ -2,10 +2,13 @@
   box-sizing: border-box;
 }
 
+h1,p,li,h2,a,ul{
+  font-family: "Times-New-Roman";
+}
+
 body {
   padding: 0;
   margin: 0;
-  font-family: "Times New Roman", Times, serif;
 }
 
 nav.navbar {
@@ -27,21 +30,11 @@ nav.navbar {
     width: 100%;
     padding: 3px;
     border: solid 1px gray;
+
     text-align: center;
     font-weight: bold;
     color: blue;
-    text-decoration: none;
-
-    &:hover {
-      background-color: #f0f0f0;
-    }
   }
-}
-
-div.about,
-div.index,
-article.page-actu {
-  padding: 10px;
 }
 
 div.index {
@@ -53,13 +46,12 @@ div.index {
   ul.liste-actus {
     display: grid;
     padding: 0;
-    list-style: none;
     column-gap: 0.7em;
     row-gap: 0.5em;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 25rem));
+    grid-template-columns: repeat(auto-fit, 25rem);
 
     @media (max-width: 50rem) {
-      grid-template-columns: 85vw;
+      grid-template-columns: 70vw;
       justify-content: center;
     }
 
@@ -72,56 +64,67 @@ div.index {
       div.img {
         text-align: center;
         border-bottom: solid 2px gray;
-        padding-bottom: 8px;
-        margin-bottom: 8px;
 
         img {
           max-width: 100%;
-          height: auto;
+          max-height: 100%;
         }
       }
 
       h4.titre {
         font-size: 1.2em;
-        margin: 0 0 0.2em 0;
+        margin-bottom: 0.2em;
       }
     }
   }
 }
 
-article.page-actu {
-  max-width: 50rem;
-  margin: 0 auto;
-
-  h1.titre {
-    margin-bottom: 0.2em;
-  }
-
-  i.date {
-    display: block;
-    color: #555;
-    margin-bottom: 1.5em;
-  }
-
-  div.contenu {
-    line-height: 1.6;
-  }
+div.about, div.page-actu, div.page-mois, div.calendrier, div.index {
+  padding: 10px;
 }
 
 div.calendrier {
+  h1 {
+    font-size: 2em;
+    text-align: center;
+  }
+  p,ul{
+    text-align: center;
+    padding: 0;
+  }
+}
+
+figure div.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, min(500px, 100%));
+  row-gap: 1rem;
+  align-items: center;
+}
+
+
+div.viewer-photo {
+  &.petite-photo-paysage {
+    max-width: min(500px, 100%);
+    padding: 0 7px;
+  }
+
   div.frame div.image {
     display: flex;
 
     img {
       max-width: 100%;
+      object-fit: contain;
     }
   }
 
   &.expand {
     position: fixed;
-    inset: 0;
+    min-width: 100%;
+    min-height: 100%;
+    top: 0;
+    left: 0;
     padding: 0;
-    background-color: rgba(0, 0, 0, 0.4);
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -129,16 +132,18 @@ div.calendrier {
     div.frame {
       display: flex;
       flex-direction: column;
-      width: 85vw;
-      max-height: 90vh;
+
+      margin: 10vh 0;
+
       background-color: white;
       border: solid gray 2px;
       box-shadow: 4px 4px gray;
 
       div.close-bar {
         display: flex;
-        justify-content: flex-end;
+        justify-content: end;
         width: 100%;
+
         border-bottom: solid gray 1px;
 
         button.close-button {
@@ -146,14 +151,16 @@ div.calendrier {
           border-left: solid gray 1px;
           box-shadow: none;
           background-color: lightgray;
-          padding: 4px 8px;
+          padding: 4px;
+
           cursor: pointer;
         }
       }
 
       div.image {
         padding: 4px;
-        overflow: auto;
+        max-width: 85vw;
+        max-height: 85vh;
       }
     }
   }
@@ -162,9 +169,8 @@ div.calendrier {
     div.close-bar {
       display: none;
     }
-
-    div.image img:hover {
+    div.image img {
       cursor: zoom-in;
     }
   }
-}
+} 
